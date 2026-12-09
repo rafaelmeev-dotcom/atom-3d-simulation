@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AtomQuest - Belajar Struktur Atom</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#101827;color:#f1f5f9}
+header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#123c69,#2563eb)}
+header h1{font-size:35px;margin:5px}
+header p{margin:8px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px}
+button{border:0;border-radius:9px;padding:12px 18px;background:#2563eb;color:white;cursor:pointer;font-weight:bold}
+button:hover{background:#1d4ed8}
+button:disabled{opacity:.5;cursor:not-allowed}
+.tab{background:#334155}
+main{max-width:850px;margin:auto;padding:15px}
+.panel{background:#1e293b;padding:22px;border-radius:15px;margin:15px 0}
+h2{color:#60a5fa}
+.option{display:block;width:100%;text-align:left;margin:9px 0;background:#334155}
+.option.selected{background:#0f766e}
+#feedback{margin-top:15px;padding:12px;border-radius:8px}
+.good{background:#14532d}
+.bad{background:#7f1d1d}
+.progress{height:10px;background:#334155;border-radius:10px;overflow:hidden}
+#bar{height:100%;width:0;background:#22c55e}
+.score{font-size:25px;color:#facc15;font-weight:bold}
+footer{text-align:center;padding:25px;color:#94a3b8}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚛️ ATOMQUEST</h1>
+<p>Petualangan Interaktif Menjelajahi Struktur Atom</p>
+<p>Belajar • Berlatih • Raih Skor Tertinggi!</p>
+</header>
+
+<nav>
+<button class="tab" onclick="showPage('materi')">📚 Materi</button>
+<button onclick="showPage('quiz')">📝 Quiz</button>
+<button onclick="showPage('game')">🎮 Game Tantangan</button>
+</nav>
+
+<main>
+
+<section id="materi" class="panel">
+<h2>📚 Ringkasan Struktur Atom</h2>
+<h3>1. Proton</h3>
+<p>Partikel bermuatan positif yang berada di dalam inti atom.</p>
+<h3>2. Neutron</h3>
+<p>Partikel yang tidak memiliki muatan listrik dan berada di inti atom.</p>
+<h3>3. Elektron</h3>
+<p>Partikel bermuatan negatif yang berada di sekitar inti atom.</p>
+<h3>4. Nomor Atom</h3>
+<p>Menunjukkan jumlah proton dalam suatu atom.</p>
+<h3>5. Nomor Massa</h3>
+<p>Jumlah proton dan neutron dalam inti atom.</p>
+<h3>6. Isotop</h3>
+<p>Atom-atom dari unsur yang sama dengan jumlah neutron berbeda.</p>
+<h3>7. Ion</h3>
+<p>Atom atau kelompok atom yang memiliki muatan karena kehilangan atau menerima elektron.</p>
+<h3>8. Konfigurasi Elektron</h3>
+<p>Susunan elektron pada kulit-kulit atom. Untuk unsur-unsur awal, pengisian kulit sederhana dapat dituliskan 2, 8, 8, dan seterusnya sesuai kapasitas dan aturan pengisian.</p>
+<button onclick="showPage('quiz')">Mulai Quiz →</button>
+</section>
+
+<section id="quiz" class="panel" hidden>
+<h2>📝 Quiz Struktur Atom</h2>
+<p>Jawab 10 pertanyaan. Setiap jawaban benar bernilai 10 poin.</p>
+<div class="progress"><div id="bar"></div></div>
+<p id="quizCount">Pertanyaan 1 dari 10</p>
+<h3 id="question"></h3>
+<div id="options"></div>
+<div id="feedback"></div>
+<button id="next" onclick="nextQuestion()" disabled>Berikutnya →</button>
+<p class="score" id="quizScore"></p>
+</section>
+
+<section id="game" class="panel" hidden>
+<h2>🎮 Game Tantangan Atom</h2>
+<p>Selesaikan 5 level untuk menjadi Master Atom!</p>
+<p id="level">Level 1 dari 5</p>
+<h3 id="gameQuestion"></h3>
+<div id="gameOptions"></div>
+<div id="gameFeedback"></div>
+<button id="gameNext" onclick="nextLevel()" disabled>Lanjut Level →</button>
+<p class="score" id="gameScore"></p>
+</section>
+
+</main>
+
+<footer>
+<p>AtomQuest | Media Pembelajaran Struktur Atom SMA</p>
+<p>Dibuat untuk belajar secara interaktif</p>
+</footer>
+
+<script>
+const questions=[
+{q:"Partikel apakah yang memiliki muatan positif?",o:["Elektron","Proton","Neutron","Foton"],a:1,e:"Proton memiliki muatan positif dan berada di inti atom."},
+{q:"Partikel atom yang tidak memiliki muatan adalah ...",o:["Proton","Elektron","Neutron","Ion"],a:2,e:"Neutron tidak memiliki muatan listrik."},
+{q:"Di manakah proton dan neutron berada?",o:["Kulit atom","Inti atom","Lintasan elektron","Di luar atom"],a:1,e:"Proton dan neutron berada di inti atom."},
+{q:"Nomor atom menunjukkan jumlah ...",o:["Neutron","Elektron valensi","Proton","Proton dan neutron"],a:2,e:"Nomor atom menunjukkan jumlah proton."},
+{q:"Nomor massa merupakan jumlah ...",o:["Proton dan neutron","Proton dan elektron","Elektron dan neutron","Elektron saja"],a:0,e:"Nomor massa = jumlah proton + neutron."},
+{q:"Atom dengan 11 proton memiliki nomor atom ...",o:["10","11","12","22"],a:1,e:"Nomor atom sama dengan jumlah proton."},
+{q:"Atom netral memiliki jumlah proton yang ... jumlah elektronnya.",o:["Lebih banyak dari","Lebih sedikit dari","Sama dengan","Dua kali"],a:2,e:"Atom netral memiliki jumlah proton dan elektron yang sama."},
+{q:"Isotop adalah atom dengan ...",o:["Proton berbeda","Neutron berbeda","Nomor atom berbeda","Elektron selalu berbeda"],a:1,e:"Isotop memiliki proton sama tetapi neutron berbeda."},
+{q:"Atom yang menerima elektron akan menjadi ...",o:["Ion positif","Ion negatif","Neutron","Isotop"],a:1,e:"Menerima elektron membuat atom bermuatan negatif."},
+{q:"Konfigurasi elektron sederhana untuk atom dengan 10 elektron adalah ...",o:["2,8","2,6,2","8,2","2,4,4"],a:0,e:"Kulit pertama berisi 2 elektron dan kulit kedua 8 elektron."}
+];
+
+let qi=0,score=0,answered=false;
+function showPage(id){
+["materi","quiz","game"].forEach(x=>document.getElementById(x).hidden=x!==id);
+}
+function loadQuiz(){
+answered=false;
+document.getElementById("quizCount").textContent=`Pertanyaan ${qi+1} dari ${questions.length}`;
+document.getElementById("question").textContent=questions[qi].q;
+document.getElementById("options").innerHTML="";
+document.getElementById("feedback").textContent="";
+document.getElementById("feedback").className="";
+document.getElementById("next").disabled=true;
+document.getElementById("next").textContent=qi===questions.length-1?"Lihat Hasil":"Berikutnya →";
+document.getElementById("bar").style.width=(qi/questions.length*100)+"%";
+questions[qi].o.forEach((x,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.textContent=String.fromCharCode(65+i)+". "+x;
+b.onclick=()=>answerQuiz(i);
+document.getElementById("options").appendChild(b);
+});
+}
+function answerQuiz(i){
+if(answered)return;
+answered=true;
+let q=questions[qi],correct=i===q.a;
+if(correct)score+=10;
+document.querySelectorAll("#options button").forEach((b,j)=>{
+b.disabled=true;
+if(j===q.a)b.classList.add("selected");
+});
+let f=document.getElementById("feedback");
+f.className=correct?"good":"bad";
+f.textContent=(correct?"✅ Benar! ":"❌ Belum tepat. ")+q.e;
+document.getElementById("next").disabled=false;
+}
+function nextQuestion(){
+if(!answered)return;
+qi++;
+if(qi<questions.length){loadQuiz();return;}
+document.getElementById("question").textContent="Quiz selesai! 🎉";
+document.getElementById("options").innerHTML="";
+document.getElementById("feedback").textContent="Skor akhir kamu:";
+document.getElementById("bar").style.width="100%";
+document.getElementById("next").hidden=true;
+document.getElementById("quizScore").textContent=score+"/100";
+}
+document.getElementById("next").hidden=false;
+loadQuiz();
+
+const levels=[
+{q:"Unsur memiliki 6 proton. Berapa nomor atomnya?",o:["4","6","8","12"],a:1,e:"Nomor atom = jumlah proton."},
+{q:"Atom memiliki 8 proton dan 8 neutron. Berapa nomor massanya?",o:["8","12","16","18"],a:2,e:"Nomor massa = 8 + 8 = 16."},
+{q:"Partikel yang bermuatan negatif adalah ...",o:["Proton","Neutron","Elektron","Inti"],a:2,e:"Elektron bermuatan negatif."},
+{q:"Atom netral kehilangan satu elektron. Muatannya menjadi ...",o:["Negatif","Positif","Netral","Tidak berubah"],a:1,e:"Kehilangan elektron menghasilkan ion positif."},
+{q:"Atom memiliki 12 elektron. Konfigurasi kulit sederhananya adalah ...",o:["2,8,2","2,6,4","2,10","8,4"],a:0,e:"Konfigurasi sederhana untuk 12 elektron adalah 2,8,2."}
+];
+let li=0,gameScore=0,gameAnswered=false;
+function loadGame(){
+gameAnswered=false;
+document.getElementById("level").textContent=`Level ${li+1} dari 5`;
+document.getElementById("gameQuestion").textContent=levels[li].q;
+document.getElementById("gameFeedback").textContent="";
+document.getElementById("gameFeedback").className="";
+document.getElementById("gameNext").disabled=true;
+document.getElementById("gameNext").textContent=li===4?"Lihat Peringkat":"Lanjut Level →";
+document.getElementById("gameOptions").innerHTML="";
+levels[li].o.forEach((x,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.textContent=String.fromCharCode(65+i)+". "+x;
+b.onclick=()=>answerGame(i);
+document.getElementById("gameOptions").appendChild(b);
+});
+}
+function answerGame(i){
+if(gameAnswered)return;
+gameAnswered=true;
+let q=levels[li],correct=i===q.a;
+if(correct)gameScore+=20;
+document.querySelectorAll("#gameOptions button").forEach((b,j)=>{
+b.disabled=true;
+if(j===q.a)b.classList.add("selected");
+});
+let f=document.getElementById("gameFeedback");
+f.className=correct?"good":"bad";
+f.textContent=(correct?"⭐ Tepat! +20 poin. ":"Belum tepat. ")+q.e;
+document.getElementById("gameNext").disabled=false;
+}
+function nextLevel(){
+if(!gameAnswered)return;
+li++;
+if(li<5){loadGame();return;}
+document.getElementById("gameQuestion").textContent="🏆 Petualangan selesai!";
+document.getElementById("gameOptions").innerHTML="";
+document.getElementById("gameFeedback").textContent=gameScore>=80?"Gelar: MASTER ATOM!":gameScore>=60?"Gelar: AHLI ATOM!":gameScore>=40?"Gelar: PENJELAJAH ATOM!":"Gelar: CALON PENJELAJAH!";
+document.getElementById("gameNext").hidden=true;
+document.getElementById("gameScore").textContent=gameScore+"/100 poin";
+}
+document.getElementById("gameNext").hidden=false;
+loadGame();
+</script>
+</body>
+</html>
